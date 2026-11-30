@@ -11,6 +11,7 @@
       background: #22221f; color: #f7f1e5; box-shadow: 0 1rem 6rem #0009;
       font: 1rem/1.5 system-ui, sans-serif; overflow: auto;
     }
+    :root:has(.va-install[open]) {overflow: hidden; overscroll-behavior: none}
     .va-install::backdrop {background: #080907c9}
     .va-install [hidden] {display: none !important}
     .va-install h2 {margin: 0; padding-right: 2.8rem; font: 600 1.6rem/1.15 Georgia, serif; color: #faf5eb}
@@ -22,6 +23,12 @@
       border: 0; border-radius: .5rem; width: 2.75rem; height: 2.75rem; padding: 0; background: transparent}
     .va-install .va-install-action {border: 0; border-radius: .65rem; background: #edb664; color: #241c12;
       padding: .75rem 1.25rem; font-weight: 650; min-height: 2.75rem}
+    @media (max-height: 26rem) and (min-width: 32rem) {
+      .va-install {width: min(38rem, calc(100% - 2rem)); padding: 1rem 1.3rem}
+      .va-install h2 {font-size: 1.4rem}
+      .va-install p {margin: .65rem 0; line-height: 1.35}
+      .va-install .va-close {top: .4rem; right: .7rem}
+    }
   `;
   document.head.append(style);
 
