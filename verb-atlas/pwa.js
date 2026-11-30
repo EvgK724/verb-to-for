@@ -1,8 +1,7 @@
 (() => {
   "use strict";
 
-  const opener = document.getElementById("install");
-  if (!opener) return;
+  let dialogTrigger;
 
   const style = document.createElement("style");
   style.textContent = `
@@ -63,7 +62,8 @@
     return "В Chrome или Edge найдите значок установки в адресной строке или команду установки в меню браузера.";
   }
 
-  function showDialog() {
+  function showDialog(trigger) {
+    if (!dialog.open) dialogTrigger = trigger || document.activeElement;
     guide.textContent = installationGuide();
     if (!dialog.open) dialog.showModal();
   }
@@ -74,14 +74,20 @@
     if (location.hash === "#install") history.replaceState(history.state, "", location.pathname + location.search);
   }
 
-  opener.addEventListener("click", event => {
+  document.addEventListener("click", event => {
+    const link = event.target.closest("#install, a[href='#install']");
+    if (!link) return;
     event.preventDefault();
-    showDialog();
+    showDialog(link);
   });
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
     removeInstallHash();
-    opener.focus({preventScroll: true});
+    if (dialogTrigger?.isConnected && dialogTrigger !== document.body) {
+      dialogTrigger.focus({preventScroll: true});
+    } else {
+      document.querySelector("main button, header a")?.focus({preventScroll: true});
+    }
   });
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
@@ -126,7 +132,11 @@
     }
     setStatus(pending);
     try {
-      const registration = await navigator.serviceWorker.register("./sw.js");
+      const registration = await navigator.serviceWorker.register("./sw.js", {updateViaCache: "none"});
+      if (registration.active && navigator.onLine) {
+        // Navigation may come entirely from the offline cache.
+        registration.update().catch(() => {});
+      }
       // A broader worker may already control the tab. Track this registration
       // directly so the install status belongs to the app's own offline cache.
       const listeners = new AbortController();
