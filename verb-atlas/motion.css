@@ -103,3 +103,32 @@
     100% { background-size: 2px 9px, 2px 4px, 2px 12px, 2px 6px; }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 700px),
+       (prefers-reduced-motion: no-preference) and (max-height: 530px) {
+  .study { --form-fade: 220ms; }
+  .pairgrid {
+    transition: background-color var(--form-fade) ease-in-out, box-shadow var(--form-fade) ease-in-out;
+  }
+
+  /* Matching opacity curves keep the text from flashing dark, even on reversal. */
+  .pairgrid .formcard {
+    transition: opacity var(--form-fade) ease-in-out, visibility 0s,
+                border-color 190ms ease, box-shadow 190ms ease;
+  }
+  .pairgrid .formcard[inert] {
+    transition-delay: 0s, var(--form-fade), 0s, 0s;
+  }
+  .form-switch button {
+    transition: background-color var(--form-fade) ease-in-out, color var(--form-fade) ease-in-out;
+  }
+
+  :is(.pair-forward, .pair-backward) .formcard { animation: none; }
+  :is(.pair-forward, .pair-backward) .pairgrid {
+    animation: atlas-pair-reveal 320ms ease-out;
+  }
+  @keyframes atlas-pair-reveal {
+    from { opacity: .35; }
+    to { opacity: 1; }
+  }
+}

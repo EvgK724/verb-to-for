@@ -1,4 +1,4 @@
-const VERSION = "89da1ecf5447cc5449e0c3bd";
+const VERSION = "794999c6bf3d7acdb08c6d2a";
 const URLS = ["./app.js", "./audio/forget-ing.mp3", "./audio/forget-to.mp3", "./audio/go-on-ing.mp3", "./audio/go-on-to.mp3", "./audio/mean-ing.mp3", "./audio/mean-to.mp3", "./audio/regret-ing.mp3", "./audio/regret-to.mp3", "./audio/remember-ing.mp3", "./audio/remember-to.mp3", "./audio/stop-ing.mp3", "./audio/stop-to.mp3", "./audio/try-ing.mp3", "./audio/try-to.mp3", "./cassette.webp", "./data.js", "./fonts/instrument-serif-italic.woff2", "./fonts/instrument-serif-license.txt", "./fonts/inter-license.txt", "./fonts/inter.woff2", "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./index.html", "./manifest.webmanifest", "./motion.css", "./practice.css", "./practice.js", "./pwa.js", "./style.css"];
 
 const PREFIX = "verb-atlas:" + self.registration.scope + ":";

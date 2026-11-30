@@ -15,6 +15,7 @@ function load(key,fallback){try{return JSON.parse(localStorage.getItem('verb-atl
 function save(key,value){try{localStorage.setItem('verb-atlas:'+key,JSON.stringify(value))}catch{}}
 let tab='cards', index=Number(load('index',0)), quiz=null, currentAudio=null, timer;
 if(!Number.isInteger(index)||!pairs[index])index=0;
+const compactCards = matchMedia('(max-width: 700px), (max-height: 530px)');
 let selectedForm = 'ing';
 let saved=new Set(Array.isArray(load('saved',[]))?load('saved',[]):[]);
 function message(value){$('#notice').textContent=value;clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',2500)}
@@ -70,13 +71,18 @@ function showForm(form) {
   for (const button of deck.querySelectorAll('[data-form]')) {
     button.setAttribute('aria-pressed', button.dataset.form === form);
   }
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    deck.querySelector('.formcard.' + form).animate(
-      [{opacity: 0.4, transform: 'translateY(4px)'}, {opacity: 1, transform: 'none'}],
-      {duration: 260, easing: 'ease-out'}
-    );
+  syncFormAccess();
+}
+
+function syncFormAccess() {
+  for (const panel of document.querySelectorAll('.pairgrid .formcard')) {
+    const inactive = compactCards.matches && !panel.classList.contains(selectedForm);
+    if (inactive && panel.querySelector('.playing')) stopAudio();
+    panel.toggleAttribute('inert', inactive);
   }
 }
+compactCards.addEventListener('change', syncFormAccess);
+
 function startQuiz(){const shuffled=[...pairs];for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}const missed=load('missed',[]);if(Array.isArray(missed))shuffled.sort((a,b)=>Number(missed.includes(b.slug))-Number(missed.includes(a.slug)));quiz={items:shuffled.slice(0,5),pos:0,answer:null,score:0,wrong:[]}}
 function render() {
   const stage = $('#stage');
@@ -108,6 +114,7 @@ function render() {
     }
   } else if (showingPair) {
     stage.innerHTML = deck();
+    syncFormAccess();
   } else {
     stage.innerHTML = '<div class="deck empty">'+icon('saved')+'<h2>Избранные пары</h2><p>Нажмите на закладку в карточке, чтобы сохранить пару для повторения.</p><button id="review" class="primary">К карточкам</button></div>';
   }
