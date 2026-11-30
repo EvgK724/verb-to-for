@@ -20,7 +20,7 @@
   --muted: #bbbab0;
   --amber: #edb664;
   --infinitive-ink: #9bd4dc;
-  --infinitive-surface: #1b3038;
+  --infinitive-surface: #172930;
   --infinitive-edge: #5e828a;
   --sans: AtlasSans, Arial, sans-serif;
   --serif: AtlasSerif, Georgia, serif;
@@ -215,7 +215,7 @@ body[data-view=quiz] #stage { width: 100%; max-width: 960px; margin-inline: auto
   }
   .form-switch button { min-height: 35px; padding: 4px 7px; border-radius: 6px; font: 550 14px var(--sans); color: var(--muted); }
   .form-switch [data-form=ing][aria-pressed=true] { background: #423a2d; color: var(--amber); }
-  .form-switch [data-form=to][aria-pressed=true] { background: #25434c; color: var(--infinitive-ink); }
+  .form-switch [data-form=to][aria-pressed=true] { background: #203a43; color: var(--infinitive-ink); }
   /* Both panels size the same grid cell, including when the longer example is inactive. */
   .pairgrid {
     grid-template-columns: minmax(0,1fr);
